@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Network Twin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Network Twin</h1>
+    <p class="hint">
+      A simulated access network. Click a node or a link to fail it, and click again to
+      restore it. The route, the cut-off nodes and the single points of failure update at once.
+    </p>
+
+    <div class="layout">
+      <svg id="map" viewBox="0 0 640 400" role="group" aria-label="Network topology"></svg>
+
+      <aside>
+        <label for="target">Route from CORE to</label>
+        <select id="target"></select>
+
+        <h2>Route</h2>
+        <p id="route" aria-live="polite"></p>
+
+        <h2>Cut off from CORE</h2>
+        <ul id="cut"></ul>
+
+        <h2>Single points of failure</h2>
+        <ul id="critical"></ul>
+
+        <button id="reset" type="button">Reset all failures</button>
+      </aside>
+    </div>
+
+    <ul class="legend">
+      <li><span class="swatch up"></span> UP</li>
+      <li><span class="swatch down"></span> DOWN</li>
+      <li><span class="swatch cut"></span> CUT OFF</li>
+      <li><span class="swatch gateway"></span> GATEWAY</li>
+      <li><span class="swatch route"></span> Active route</li>
+    </ul>
+
+    <p class="note">
+      Runs entirely in your browser on simulated data. It uses a JavaScript port of the
+      Java engine in this repository (graph model, Dijkstra routing, BFS impact analysis).
+    </p>
+  </main>
+
+  <script src="network.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
